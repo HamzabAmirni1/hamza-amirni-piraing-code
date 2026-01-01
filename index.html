@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ربط حساب الواتساب الخاص بك مع بوت حمزة اعمرني - WhatsApp Bot Pairing">
+    <meta name="keywords" content="WhatsApp Bot, Pairing Code, QR Code, حمزة اعمرني">
+    <meta name="author" content="Hamza Amirni">
+    <title>Hamza Amirni - WhatsApp Bot Pairing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="bot-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h1 class="title">حمزة اعمرني - بوت واتساب</h1>
+            <p class="subtitle">ربط جهازك مع البوت</p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links">
+            <a href="https://www.youtube.com/@Hamzaamirni01" target="_blank" class="social-btn youtube" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://t.me/hamzaamirni" target="_blank" class="social-btn telegram" title="Telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://whatsapp.com/channel/0029ValXRoHCnA7yKopcrn1p" target="_blank" class="social-btn whatsapp"
+                title="WhatsApp Channel">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://instagram.com/hamza_amirni_01" target="_blank" class="social-btn instagram"
+                title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61564527797752" target="_blank" class="social-btn facebook"
+                title="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="pair-code">
+                <i class="fas fa-key"></i>
+                <span>كود الربط</span>
+            </button>
+            <button class="tab-btn" data-tab="qr-code">
+                <i class="fas fa-qrcode"></i>
+                <span>رمز QR</span>
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Pair Code Tab -->
+            <div class="tab-pane active" id="pair-code">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" id="phone-input" class="phone-input"
+                            placeholder="أدخل رقم الواتساب مع رمز الدولة (مثال: 212614595078)" maxlength="15">
+                    </div>
+                    <button class="generate-btn" id="generate-pair-btn">
+                        <span class="btn-text">توليد كود الربط</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </div>
+
+                <!-- Code Display Area -->
+                <div class="code-display" id="code-display">
+                    <div class="code-placeholder">
+                        <i class="fas fa-code"></i>
+                        <p>الكود سيظهر هنا</p>
+                    </div>
+                    <div class="code-result" style="display: none;">
+                        <div class="code-text" id="pair-code-text"></div>
+                        <button class="copy-btn" id="copy-pair-btn">
+                            <i class="fas fa-copy"></i>
+                            <span>نسخ الكود</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> طريقة الاستخدام:</h3>
+                    <ol>
+                        <li>أدخل رقم الواتساب الخاص بك مع رمز الدولة</li>
+                        <li>اضغط على زر "توليد كود الربط"</li>
+                        <li>انسخ الكود الذي سيظهر</li>
+                        <li>افتح واتساب → الأجهزة المرتبطة → ربط جهاز</li>
+                        <li>أدخل الكود في واتساب</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- QR Code Tab -->
+            <div class="tab-pane" id="qr-code">
+                <div class="qr-container">
+                    <div class="qr-placeholder" id="qr-placeholder">
+                        <div class="qr-loader">
+                            <div class="loader-spinner"></div>
+                            <p>جاري تحميل رمز QR...</p>
+                        </div>
+                    </div>
+                    <div class="qr-result" id="qr-result" style="display: none;">
+                        <img id="qr-image" src="" alt="QR Code">
+                        <button class="refresh-btn" id="refresh-qr-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>تحديث الرمز</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QR Instructions -->
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> طريقة المسح:</h3>
+                    <ol>
+                        <li>افتح تطبيق واتساب على هاتفك</li>
+                        <li>اذهب إلى الإعدادات → الأجهزة المرتبطة</li>
+                        <li>اضغط على "ربط جهاز"</li>
+                        <li>امسح رمز QR الظاهر أعلاه</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 <span class="highlight">حمزة اعمرني</span> | جميع الحقوق محفوظة</p>
+            <p class="version">الإصدار 2.0.0</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">تم النسخ بنجاح!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
